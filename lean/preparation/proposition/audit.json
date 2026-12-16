@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0, the empty graph admits neither a positive-size clique nor a positive-size independent set. Thus allowing m to range over all naturals still gives a positive minimum.",
+      "clause": "definition-en",
+      "conclusion": "The natural-number sInf takes the least member of the nonempty set of orders satisfying the two-colour Ramsey property, giving exactly the English definition of r(u,v).",
+      "definitions": "Fin m labels the vertices of an arbitrary graph of order m. The first alternative is a clique in G and the second is a clique in Gᶜ, which is an independent set in G.",
+      "dependencies": "The correspondence uses SimpleGraph on a finite vertex type, Finset cardinality, graph complement, and the fact that a nonempty set of naturals has a least element.",
+      "hypotheses": "The English definition applies to positive integers u and v. The enclosing proposition invokes ramsey only at the positive pairs (n+1,n) and (n,n) because n≥n₀>0.",
+      "nonvacuity": "The classical finite Ramsey theorem supplies an admissible graph order for every positive pair, and each order has at least the edgeless simple graph.",
+      "quantifiers": "For each choice of positive sizes u and v, the least order m is sought under a universal condition over every graph G on Fin m, with existential vertex sets inside the disjunction.",
+      "scope_and_credit": "This is the definition on printed page 82 of Paul Erdős’s 1988 article, including his equivalent two-colour formulation. It is used here at the two pairs occurring in equation (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正大小的顶点集在空图上不存在，因而 m=0 不进入取下确界的集合。在参数之一为 1 时，单顶点集合符合团或独立集的对应分支。",
+      "clause": "definition-zh",
+      "conclusion": "中文的「满足下列性质的最小正整数」由自然数集合上的 sInf 表达。任意 m 阶图可在 Fin m 上重新标号，因而通用图条件与原定义等价。",
+      "definitions": "中文的「大小」对应 Finset.card 的精确相等。G 上的团保留第一个参数的含义，G 的补图上的团对应原图中的独立集，使用第二个参数。",
+      "dependencies": "本对应依赖有限顶点集的基数、简单图补图和非空自然数集合的最小元性质。图的二染色读法可用图的边和补图的边实现。",
+      "hypotheses": "中文将 u、v 限定为正整数。目标中阈值为正且 n≥n₀，所以 n 和 n+1 在两次调用时都满足该定义的正性条件。",
+      "nonvacuity": "有限拉姆齐定理保证每组正参数都有合格阶数，任何给定阶数也有相应的简单图，因此定义在实际调用的参数上给出有限最小值。",
+      "quantifiers": "中文的「对任意正整数」固定两个参数，再对每个有 m 个顶点的简单图要求存在指定大小的团或独立集，对应 Lean 中图的全称量词和两个存在分支。",
+      "scope_and_credit": "归功于埃尔德什 1988 年论文印刷第 82 页的定义。KaTeX 0.19.1 渲染了中文假设中的全部七处公式，参数的顺序与英文、原文定义和 Lean 一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive threshold admits an asymptotic tail, and n=n₀ is included. For n=1 the two Ramsey numbers are both 1, so a successful threshold must exclude that initial index.",
+      "clause": "claim-en",
+      "conclusion": "The inequality in both formats is strict with the first argument of the minuend n+1, its second argument n, the subtrahend r(n,n), and the right side c multiplied by n squared.",
+      "definitions": "The two terms use the same Ramsey definition on adjacent parameter pairs. The displayed real casts apply separately to the two Ramsey values before subtraction and to n before squaring.",
+      "dependencies": "Real subtraction and multiplication express the numerical bound. Colour symmetry changes the second-parameter increase in the 1989 theorem to the first-parameter increase in this target.",
+      "hypotheses": "The frozen question specifies c>0, a positive threshold n₀ and n≥n₀. The same positivity conditions and inclusive tail guard occur in the Lean declaration.",
+      "nonvacuity": "Every allowed threshold leaves infinitely many indices and the bound must hold with a single positive coefficient. The Ramsey values at every such index are finite.",
+      "quantifiers": "Lean’s existential positive real c and existential positive natural n₀ precede the universal natural n, giving one choice of witnesses for all sufficiently large integer indices.",
+      "scope_and_credit": "The question is from Paul Erdős’s equation (5) on printed page 83. The recorded 1989 theorem gives the bound 2n−3 for n≥2. The second question in Bloom’s Problem 812 involves an increase in both parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=n₀ 时仍需满足严格不等式，且所有实际拉姆齐参数都为正。在 n=1 时两项均为 1，选择更高的阈值可将这一初值排除在尾段外。",
+      "clause": "claim-zh",
+      "conclusion": "中文显示式与原文式（5）同为 r(n+1,n) 减 r(n,n)，右侧为 c 乘 n 的二次方，关系符号为严格大于。两处第二参数均为 n。",
+      "definitions": "两项采用相同的双色拉姆齐数定义。Lean 先将两个自然数值分别嵌入实数，再取差，同时将 n 化为实数计算平方。",
+      "dependencies": "图的补运算给出交换两参数的对称性。将 1989 年定理取 a=n、b=n+1 后用此对称性，得到同一差值的线性下界。",
+      "hypotheses": "中文 c>0 约束实常数，正整数阈值由 0<n₀ 表达。对每个 n≥n₀ 的中文限定与 Lean 的 n₀≤n 蕴涵使用同一整数尾段。",
+      "nonvacuity": "任意正阈值之后都有无限多个应检查的整数，常数 c 对整段统一。有限拉姆齐定理保证比较中的两个数值均有定义。",
+      "quantifiers": "中文先问是否存在同一个正实常数和正整数阈值，再对所有达到阈值的整数 n 要求不等式。Lean 的存在量词在全称量词之前，次序一致。",
+      "scope_and_credit": "1988 年原问只增加第一个参数，主站归为开放问题。1989 年四位作者给出同增量的线性进展。Bloom 第 812 题的第二问比较相邻两个对角值，作为相关背景引文。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94431606be436257a0c35b8fec02b345b8b4c0aef3bb0f1fde70f812f63610c6",
+  "repository": "lean4human/L4H-20261216-085306-27CA-AdjacentOffDiagonalRamseyGapHasQuadraticLowerBound",
+  "reviewer_operation": "site-review-6EDz1GVqghPbA1fVj0U2NK9_46ebHsG4g2NSnCzrU1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Paul Erdős’s 1988 article on printed pages 82–84. Section 4 defines the two-colour Ramsey number on page 82, and the question immediately before equation (5) on page 83 gives the exact strict inequality in the frozen target. The display leaves the threshold implicit. The manuscript spells out the asymptotic reading with one positive real constant and a positive integer threshold. The subsequent equation (6) concerns a ratio. The bilingual definitions and statements in the frozen manuscript, revision 3 management content and original publication request agree exactly. KaTeX 0.19.1 rendered 22 math spans from each of the three copies, including the strict sign, the square, the positive constant, the threshold and its subscript. The management readback binds the cited paper and Paul Erdős with sourceYear 1988 to the reviewed source commit and retains the 1989 linear estimate and Bloom’s diagonal question as background. Burr, Erdős, Faudree and Schelp prove r(a,b) ≥ r(a,b−1)+2a−3 in Theorem 1 on printed page 115. At a=n and b=n+1, exchanging the two colours gives the same first-parameter gap ≥ 2n−3 for n≥2. The cited estimate is linear and supplies partial progress, so its saved reference serves as background. Bloom’s Problem 812, second question, concerns R(n+1)−R(n) for R(n)=r(n,n). The audited target would imply its quadratic bound by monotonicity in the second parameter, since r(n+1,n+1) ≥ r(n+1,n). The saved editorial tags use graph-theory and ramsey-theory as subjects, research-paper as the source, open-question as the sole primary form and erdos-problems as the collection for work posed by Erdős. Site proof status is determined by its own verification receipt.",
+  "source_digest": "5eb4c4bdc34fec5bf5f67fd06ab00aec0a2db53bdb8d9c0a52bc21717c7b243b",
+  "target_id": "proposition"
+}

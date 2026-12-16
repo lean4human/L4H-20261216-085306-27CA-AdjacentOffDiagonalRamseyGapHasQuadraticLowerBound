@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $u$ and $v$, the classical two-colour Ramsey number $r(u,v)$ is the least positive integer $m$ such that every simple graph on $m$ vertices has a clique of size $u$ or an independent set of size $v$.",
+      "id": "definition-en",
+      "lean_fragment": "let ramsey : ℕ → ℕ → ℕ := fun u v =>\n    sInf {m : ℕ | ∀ G : SimpleGraph (Fin m),\n      (∃ S : Finset (Fin m), S.card = u ∧ SimpleGraph.IsClique G (↑S : Set (Fin m))) ∨\n      (∃ T : Finset (Fin m), T.card = v ∧ SimpleGraph.IsClique (Gᶜ) (↑T : Set (Fin m)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意正整数 $u$ 和 $v$，经典双色拉姆齐数 $r(u,v)$ 是满足下列性质的最小正整数 $m$。每个有 $m$ 个顶点的简单图都含有一个大小为 $u$ 的团或一个大小为 $v$ 的独立集。",
+      "id": "definition-zh",
+      "lean_fragment": "let ramsey : ℕ → ℕ → ℕ := fun u v =>\n    sInf {m : ℕ | ∀ G : SimpleGraph (Fin m),\n      (∃ S : Finset (Fin m), S.card = u ∧ SimpleGraph.IsClique G (↑S : Set (Fin m))) ∨\n      (∃ T : Finset (Fin m), T.card = v ∧ SimpleGraph.IsClique (Gᶜ) (↑T : Set (Fin m)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real constant $c>0$ and a positive integer threshold $n_0$ such that the following inequality holds for every integer $n\\ge n_0$?\n\n$$\nr(n+1,n)-r(n,n)>cn^2\n$$",
+      "id": "claim-en",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ n : ℕ, n₀ ≤ n →\n    (ramsey (n + 1) n : ℝ) - (ramsey n n : ℝ) > c * (n : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在实常数 $c>0$ 和正整数阈值 $n_0$，使下式对每个整数 $n\\ge n_0$ 都成立？\n\n$$\nr(n+1,n)-r(n,n)>cn^2\n$$",
+      "id": "claim-zh",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ n : ℕ, n₀ ≤ n →\n    (ramsey (n + 1) n : ℝ) - (ramsey n n : ℝ) > c * (n : ℝ) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9feb674e8610e0731b16704a9e841e17594e21e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states a strict quadratic bound with one positive real constant valid for every integer from a positive threshold onward. Contributors can establish the bound or disprove the existence of such a constant and threshold.",
+      "credit": "Paul Erdős posed this question in equation (5) on printed page 83 of his 1988 paper, following the definition on page 82. Burr, Erdős, Faudree and Schelp proved a linear bound for the same increment in 1989.",
+      "motivation": "A quadratic bound would strengthen the known linear estimate for increasing one Ramsey parameter by one. Monotonicity in the other parameter would then give a quadratic bound for consecutive diagonal Ramsey numbers.",
+      "statement": "Do there exist a real constant $c>0$ and a positive integer threshold $n_0$ such that the following inequality holds for every integer $n\\ge n_0$?\n\n$$\nr(n+1,n)-r(n,n)>cn^2\n$$",
+      "title": "Erdős’s question on a quadratic lower bound for the adjacent off-diagonal Ramsey gap"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求同一个正实常数给出严格的二次下界，并使该界对正整数阈值起的每个整数成立。贡献者可以证明这一断言，或证明这样的常数和阈值不存在。",
+      "credit": "保罗·埃尔德什在 1988 年论文印刷第 83 页式（5）提出此问，定义见第 82 页。Burr、Erdős、Faudree 与 Schelp 于 1989 年证明了同一差值的线性下界。",
+      "motivation": "若只将拉姆齐数的一个参数增加一就能得到二次下界，便能加强已有的线性估计。再利用拉姆齐数对另一个参数的单调性，可推出相邻对角拉姆齐数之差的二次下界。",
+      "statement": "是否存在实常数 $c>0$ 和正整数阈值 $n_0$，使下式对每个整数 $n\\ge n_0$ 都成立？\n\n$$\nr(n+1,n)-r(n,n)>cn^2\n$$",
+      "title": "埃尔德什关于相邻非对角拉姆齐数之差的二次下界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-085306-27CA-AdjacentOffDiagonalRamseyGapHasQuadraticLowerBound",
+  "review_scope": {
+    "boundary_cases": "A graph of order zero has neither required set for positive parameters, so the minimum lies in the positive naturals. At n=1, r(2,1)=r(1,1)=1, and the eventual formulation permits excluding this case. At n=n₀ the inequality is required.",
+    "correspondence": {
+      "conclusion": "The target subtracts r(n,n) from r(n+1,n), after embedding each Ramsey number into the reals. Only the first Ramsey parameter is increased. The resulting difference must be strictly greater than c times the square of n.",
+      "correspondence": "The exact bilingual manuscript clauses agree with the two decoded API copies. Fin m represents graph order m, Finset.card represents exact size and a clique of the complement represents an independent set. The Lean quantifier order and real inequality encode the same eventual bound.",
+      "definitions": "Printed page 82 defines r(u,v) as the least order forcing a clique on u vertices or an independent set on v vertices in every graph. Its equivalent two-colour definition takes the graph edges as the first colour and the complement edges as the second.",
+      "hypotheses": "The frozen English and Chinese formulations make the asymptotic reading of equation (5) explicit. They quantify one real c > 0 and one positive integer n₀ before requiring the estimate for every integer n ≥ n₀.",
+      "reviewer": "site-review-6EDz1GVqghPbA1fVj0U2NK9_46ebHsG4g2NSnCzrU1w",
+      "scope": "Equation (5) is the single-parameter question. In 1989, Theorem 1 on printed page 115 yields the linear bound 2n−3 on this same gap for n≥2. Problem 812 in Bloom’s index supplies context for the separate consecutive diagonal gap. The primary source form is open-question.",
+      "source_statement": "Paul Erdős, Problems and results in combinatorial analysis and graph theory, Discrete Mathematics 72 (1988), section 4. Printed page 83 asks “Is it true that” immediately before equation (5), which reads r(n+1,n) − r(n,n) > cn². These are PDF pages 3 and 2 for the equation and its definition, respectively."
+    },
+    "dependencies": "The closed Lean statement uses Mathlib’s finite sets, simple graphs, complements, natural infima and real arithmetic. Classical finite Ramsey existence and colour symmetry justify the interpretation of the definition and the literature comparison.",
+    "domains": "The relevant Ramsey parameters are positive integers, represented by naturals. For n ≥ n₀ > 0, all the parameters in both Ramsey terms are positive. The constant and the comparison are real-valued.",
+    "nonvacuity": "For each pair of positive Ramsey parameters the finite Ramsey theorem supplies an order in the defining set. Every positive threshold has an infinite tail of natural indices, and the same positive constant must work on the whole tail.",
+    "preparer": "site-publication-e9feb674e8610e0731b16704a9e841e17594e21e",
+    "reviewer": "site-review-6EDz1GVqghPbA1fVj0U2NK9_46ebHsG4g2NSnCzrU1w",
+    "source_sha256": "5eb4c4bdc34fec5bf5f67fd06ab00aec0a2db53bdb8d9c0a52bc21717c7b243b",
+    "target_digest": "ef77b226161e9f1b57bf8d8f357a71c674f369936ea0236f25d764a3e1001940"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 4, printed page 83, equation (5), immediately after “Is it true that”. The definition is on printed page 82.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited paper. Burr, Erdős, Faudree and Schelp established a linear lower bound for the same single-parameter increment in 1989.",
+    "revision": "e9feb674e8610e0731b16704a9e841e17594e21e",
+    "sha256": "5eb4c4bdc34fec5bf5f67fd06ab00aec0a2db53bdb8d9c0a52bc21717c7b243b"
+  },
+  "source_digest": "5eb4c4bdc34fec5bf5f67fd06ab00aec0a2db53bdb8d9c0a52bc21717c7b243b",
+  "sources": {
+    "README.md": {
+      "sha256": "5eb4c4bdc34fec5bf5f67fd06ab00aec0a2db53bdb8d9c0a52bc21717c7b243b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n  let ramsey : ℕ → ℕ → ℕ := fun u v =>\n    sInf {m : ℕ | ∀ G : SimpleGraph (Fin m),\n      (∃ S : Finset (Fin m), S.card = u ∧ SimpleGraph.IsClique G (↑S : Set (Fin m))) ∨\n      (∃ T : Finset (Fin m), T.card = v ∧ SimpleGraph.IsClique (Gᶜ) (↑T : Set (Fin m)))}\n  ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ n : ℕ, n₀ ≤ n →\n    (ramsey (n + 1) n : ℝ) - (ramsey n n : ℝ) > c * (n : ℝ) ^ 2\n)\n",
+    "state": "preparing",
+    "target_digest": "ef77b226161e9f1b57bf8d8f357a71c674f369936ea0236f25d764a3e1001940"
+  },
+  "target_id": "proposition"
+}

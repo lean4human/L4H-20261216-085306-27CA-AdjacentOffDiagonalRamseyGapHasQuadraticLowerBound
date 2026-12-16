@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-085306-27CA-AdjacentOffDiagonalRamseyGapHasQuadraticLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ef77b226161e9f1b57bf8d8f357a71c674f369936ea0236f25d764a3e1001940",
+      "source": {
+        "revision": "db0c99756e0cb90fa08a6ca033bf25f3be0f8af3",
+        "path": "README.md",
+        "sha256": "9e2ba6f8427ded89d64d08dde01d15b46be12f3567a64b2839423a93d55bd4b5",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 4, printed page 83, equation (5), immediately after “Is it true that”. The definition is on printed page 82.",
+        "prior_credit": "Paul Erdős posed the question in the cited paper. Burr, Erdős, Faudree and Schelp established a linear lower bound for the same single-parameter increment in 1989."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist a real constant $c>0$ and a positive integer threshold $n_0$ such that the following inequality holds for every integer $n\\ge n_0$?\n\n$$\nr(n+1,n)-r(n,n)>cn^2\n$$",
+          "title": "Erdős’s question on a quadratic lower bound for the adjacent off-diagonal Ramsey gap",
+          "value": "A quadratic lower bound for this single-parameter increment would strengthen the established linear lower bound and give a quadratic lower bound for consecutive diagonal Ramsey numbers."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$ 和正整数阈值 $n_0$，使下式对每个整数 $n\\ge n_0$ 都成立？\n\n$$\nr(n+1,n)-r(n,n)>cn^2\n$$",
+          "title": "埃尔德什关于相邻非对角拉姆齐数之差的二次下界问题",
+          "value": "若能为只增加一个参数的差值证明二次下界，就能加强已有的线性下界，并推出相邻对角拉姆齐数之差的二次下界。"
+        }
+      }
+    }
+  }
 }
